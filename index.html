@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Couch Fitness</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <h1>Couch Fitness - Rutinas Científicas</h1>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Días de la semana">
+        <button role="tab" aria-selected="true" aria-controls="monday" id="tab-monday" data-day="Monday" class="tab-button active">Lunes</button>
+        <button role="tab" aria-selected="false" aria-controls="tuesday" id="tab-tuesday" data-day="Tuesday" class="tab-button">Martes</button>
+        <button role="tab" aria-selected="false" aria-controls="wednesday" id="tab-wednesday" data-day="Wednesday" class="tab-button">Miércoles</button>
+        <button role="tab" aria-selected="false" aria-controls="thursday" id="tab-thursday" data-day="Thursday" class="tab-button">Jueves</button>
+        <button role="tab" aria-selected="false" aria-controls="friday" id="tab-friday" data-day="Friday" class="tab-button">Viernes</button>
+        <button role="tab" aria-selected="false" aria-controls="saturday" id="tab-saturday" data-day="Saturday" class="tab-button">Sábado</button>
+        <button role="tab" aria-selected="false" aria-controls="rest" id="tab-rest" data-day="Sunday" class="tab-button">Domingo (Descanso)</button>
+    </nav>
+
+    <main>
+        <section id="user-data" aria-label="Datos corporales del usuario">
+            <h2>Datos Corporales</h2>
+            <form id="user-data-form" novalidate>
+                <label for="weight">Peso (kg):</label>
+                <input type="number" id="weight" name="weight" min="20" max="300" step="0.1" required aria-required="true" />
+                <label for="height">Altura (cm):</label>
+                <input type="number" id="height" name="height" min="50" max="250" step="0.1" required aria-required="true" />
+                <label for="age">Edad (años):</label>
+                <input type="number" id="age" name="age" min="10" max="100" required aria-required="true" />
+                <button type="submit">Guardar Datos</button>
+            </form>
+            <div id="user-data-message" role="alert" aria-live="polite"></div>
+        </section>
+
+        <section id="settings" aria-label="Configuraciones de entrenamiento">
+            <h2>Configuraciones</h2>
+            <form id="settings-form" novalidate>
+                <fieldset>
+                    <legend>Lugar de Entrenamiento</legend>
+                    <label><input type="radio" name="location" value="home" required /> Casa</label>
+                    <label><input type="radio" name="location" value="gym" /> Gimnasio</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Intensidad</legend>
+                    <label><input type="radio" name="intensity" value="easy" required /> Fácil</label>
+                    <label><input type="radio" name="intensity" value="normal" /> Normal</label>
+                    <label><input type="radio" name="intensity" value="intense" /> Intenso</label>
+                </fieldset>
+
+                <label for="training-hours">Horas de Entrenamiento por Día:</label>
+                <input type="number" id="training-hours" name="training-hours" min="0.5" max="5" step="0.1" required aria-required="true" />
+
+                <button type="submit">Guardar Configuración</button>
+            </form>
+            <div id="settings-message" role="alert" aria-live="polite"></div>
+        </section>
+
+        <section id="routine" aria-label="Rutina de entrenamiento diaria">
+            <h2>Rutina para <span id="routine-day">Lunes</span></h2>
+            <div id="countdown-container" aria-live="polite" aria-atomic="true" role="timer" aria-label="Cuenta regresiva para iniciar rutina" hidden>
+                <p id="countdown-text" class="countdown-text"></p>
+            </div>
+            <ul id="exercise-list" aria-live="polite" aria-atomic="true">
+                <!-- Ejercicios se inyectan aquí -->
+            </ul>
+            <div id="timer-container" hidden>
+                <p>Tiempo entrenando: <span id="stopwatch">00:00</span></p>
+                <button id="start-routine-btn">Iniciar Rutina</button>
+                <button id="pause-routine-btn" disabled>Pausar</button>
+                <button id="reset-routine-btn" disabled>Reiniciar</button>
+            </div>
+        </section>
+
+        <section id="muscle-log" aria-label="Registro de entrenamiento de músculos">
+            <h2>Registro de Músculos Entrenados</h2>
+            <table id="muscle-log-table" aria-describedby="muscle-log-description" role="grid">
+                <caption id="muscle-log-description">Tabla que muestra qué músculos fueron entrenados cada día.</caption>
+                <thead>
+                    <tr>
+                        <th>Día</th>
+                        <th>Músculos Entrenados</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Registros se inyectan aquí -->
+                </tbody>
+            </table>
+            <button id="clear-log-btn">Limpiar Registro</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2024 Couch Fitness - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="main.js" defer></script>
+</body>
+</html>
